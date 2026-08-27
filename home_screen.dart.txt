@@ -1,0 +1,59 @@
+﻿import 'package:flutter/material.dart';
+import 'diagnosis_screen.dart';
+
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('طبيب الجوال - عدن'),
+        centerTitle: true,
+      ),
+      body: Padding(
+        padding: const ThemedPadding(),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Icon(Icons.phone_android, size: 80, color: Colors.blue),
+            const SizedBox(height: 20),
+            const Text(
+              'مرحباً بك في تطبيق طبيب الجوال',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'اختر تشخيص الأعطال أو ابحث عن أقرب ورشة صيانة موثوقة.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 14, color: Colors.grey),
+            ),
+            const SizedBox(height: 40),
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const DiagnosisScreen()),
+                );
+              },
+              icon: const Icon(Icons.build),
+              label: const Text('ابدأ تشخيص الأعطال', style: TextStyle(fontSize: 18)),
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 15),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+class ThemedPadding extends EdgeInsets {
+  const ThemedPadding() : super.all(20.0);
+}

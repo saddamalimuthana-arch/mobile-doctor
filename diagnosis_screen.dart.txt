@@ -1,0 +1,45 @@
+﻿import 'package:flutter/material.dart';
+
+
+class DiagnosisScreen extends StatelessWidget {
+  const DiagnosisScreen({super.key});
+
+
+  final List<Map<String, String>> commonIssues = const [
+    {'title': 'الجهاز لا يعمل نهائياً (ميت)', 'solution': 'تحقق من الشاحن، البطارية، أو زر الطاقة (Power).'},
+    {'title': 'نفاد سريع في البطارية', 'solution': 'افحص التطبيقات الخلفية أو صحة البطارية من الإعدادات.'},
+    {'title': 'مشكلة في شبكة الاتصال', 'solution': 'تأكد من شريحة الاتصال وإعادة ضبط إعدادات الشبكة.'},
+    {'title': 'توقف الشاشة اللمسية عن الاستجابة', 'solution': 'قم بإعادة تشغيل إجبارية للهاتف أو فحص توصيلات الشاشة.'},
+  ];
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('دليل الأعطال السريع'),
+      ),
+      body: ListView.builder(
+        itemCount: commonIssues.length,
+        itemBuilder: (context, index) {
+          return Card(
+            margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+            child: ExpansionTile(
+              leading: const Icon(Icons.help_outline, color: Colors.blue),
+              title: Text(commonIssues[index]['title']!, style: const TextStyle(fontWeight: FontWeight.bold)),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Text(
+                    'الحل المقترح:\n${commonIssues[index]['solution']}',
+                    style: const TextStyle(fontSize: 16, color: Colors.black87),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
